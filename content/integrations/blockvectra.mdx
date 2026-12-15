@@ -1,0 +1,37 @@
+---
+title: BlockVectra
+category: RPC Endpoints
+available: ["C-Chain"]
+description: Self-hosted Avalanche C-Chain JSON-RPC and WebSocket endpoints with a keyless public endpoint and pay-as-you-go API keys.
+logo: /images/blockvectra.png
+developer: BlockVectra
+website: https://blockvectra.com/
+documentation: https://blockvectra.com/en/chains/avax_mainnet/
+---
+
+## Overview
+
+[BlockVectra](https://blockvectra.com/) provides self-hosted Avalanche C-Chain JSON-RPC and WebSocket infrastructure alongside 190+ other blockchain networks. Developers can start immediately with a keyless public HTTP endpoint or use pay-as-you-go API keys with WebSocket subscriptions and `eth_getLogs`.
+
+## Features
+
+- **Keyless Public RPC**: Test Avalanche C-Chain immediately at `https://api.blockvectra.com/v1/avax_mainnet/public` (3 req/s per IP, burst 20, batch max 10; `eth_getLogs` requires an API key).
+- **Self-Hosted HTTP & WebSocket**: Dedicated `https://api.blockvectra.com/v1/avax_mainnet` and `wss://api.blockvectra.com/v1/avax_mainnet/ws` endpoints for authenticated requests.
+- **Transparent Capabilities**: Machine-readable chain status, supported methods, and state window metadata published at `https://api.blockvectra.com/v1/chains`.
+- **Pay-As-You-Go Starter Credits**: New accounts receive free starter credits with no credit card required to test keyed RPC and WebSocket workloads.
+
+## Getting Started
+
+1. **Test the Public Endpoint**:
+   ```bash
+   curl -sS -X POST 'https://api.blockvectra.com/v1/avax_mainnet/public' \
+     -H 'Content-Type: application/json' \
+     -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+   ```
+2. **Review Chain Capabilities**: Visit the [BlockVectra Avalanche C-Chain page](https://blockvectra.com/en/chains/avax_mainnet/) for live endpoints, supported methods, and limits.
+3. **Create an API Key**: Generate a key at [BlockVectra Console](https://blockvectra.com/get-api-key/) to unlock WebSocket subscriptions (`eth_subscribe`) and `eth_getLogs`.
+
+## Documentation
+
+- [Avalanche C-Chain RPC Reference](https://blockvectra.com/en/chains/avax_mainnet/)
+- [BlockVectra Developer Documentation](https://docs.blockvectra.com/)
